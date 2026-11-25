@@ -1,0 +1,5 @@
+name: 'OL Search'
+type: module
+description: 'OL Search Module'
+package: 'OL Core'
+core_version_requirement: ^11

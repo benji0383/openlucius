@@ -1,0 +1,5 @@
+search:
+  version: 1.x
+  js:
+    js/jQuery.highlight.js: {}
+    js/ol_highlight.js: {}

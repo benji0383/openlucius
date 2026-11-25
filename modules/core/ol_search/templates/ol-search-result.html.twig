@@ -1,0 +1,36 @@
+<!-- Search item  -->
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <div class="media text-muted">
+      <img class="rounded-circle mr-2" src="{{ vars.user_picture }}" alt="img" height="35">
+      <p class="media-body pb-3 mb-0 small lh-125 border-gray">
+        <strong class="d-block text-gray-dark">
+          <span class="m-0">
+            <a href="/user/{{ vars.user_id }}/profile" class="username text-muted">{{ vars.user_name }}</a>
+            {% if vars.group_id > 0 %}
+              <span class="badge badge-success">
+               <i class="lni lni-users"></i> {{ vars.group_name }}
+            </span>
+            {% endif %}
+            <span class="badge badge-secondary">
+               {{ vars.type }}
+            </span>
+            <span class="badge badge-light comment">
+              <i class="fas fa-clock"></i> {{ vars.created }}
+            </span>
+          </span>
+        </strong>
+      </p>
+    </div>
+    <a href="{{ vars.link }}" class="m-0 p-0">
+      <div class="ml-5 small lh-150">
+        {% if vars.title %}
+         <b><span>{{ vars.title }}</span></b>
+        {% endif %}
+        {% if vars.body %}
+          <span>{{ vars.body }}</span>
+        {% endif %}
+      </div>
+    </a>
+  </div>
+</div>

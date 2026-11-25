@@ -1,0 +1,229 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - search_api.server.mysql
+  module:
+    - ol_comment
+    - ol_file
+    - ol_folder
+    - ol_message
+    - ol_post
+    - ol_text_doc
+id: ol_general
+name: ol_general
+description: ''
+read_only: false
+field_settings:
+  comment_body:
+    label: Body
+    datasource_id: 'entity:ol_comment'
+    property_path: body
+    type: text
+    dependencies:
+      module:
+        - ol_comment
+  comment_group_id:
+    label: 'Group ID'
+    datasource_id: 'entity:ol_comment'
+    property_path: group_id
+    type: integer
+    dependencies:
+      module:
+        - ol_comment
+  description:
+    label: description
+    datasource_id: 'entity:ol_task'
+    property_path: description
+    type: text
+    boost: 0.8
+    dependencies:
+      module:
+        - ol_task
+  file_group_id:
+    label: 'Group ID'
+    datasource_id: 'entity:ol_file'
+    property_path: group_id
+    type: integer
+    dependencies:
+      module:
+        - ol_file
+  file_name:
+    label: Name
+    datasource_id: 'entity:ol_file'
+    property_path: name
+    type: text
+    dependencies:
+      module:
+        - ol_file
+  folder_group_id:
+    label: 'Group ID'
+    datasource_id: 'entity:ol_folder'
+    property_path: group_id
+    type: integer
+    dependencies:
+      module:
+        - ol_folder
+  folder_name:
+    label: Name
+    datasource_id: 'entity:ol_folder'
+    property_path: name
+    type: text
+    dependencies:
+      module:
+        - ol_folder
+  message_body:
+    label: 'Message Body'
+    datasource_id: 'entity:ol_message'
+    property_path: body
+    type: text
+    dependencies:
+      module:
+        - ol_message
+  message_group_id:
+    label: 'Group ID'
+    datasource_id: 'entity:ol_message'
+    property_path: group_id
+    type: integer
+    dependencies:
+      module:
+        - ol_message
+  message_name:
+    label: Name
+    datasource_id: 'entity:ol_message'
+    property_path: name
+    type: text
+    boost: 0.8
+    dependencies:
+      module:
+        - ol_message
+  post_body:
+    label: 'Message Body'
+    datasource_id: 'entity:ol_post'
+    property_path: body
+    type: text
+    boost: 0.8
+    dependencies:
+      module:
+        - ol_post
+  post_group_id:
+    label: 'Group ID'
+    datasource_id: 'entity:ol_post'
+    property_path: group_id
+    type: integer
+    dependencies:
+      module:
+        - ol_post
+  post_name:
+    label: Name
+    datasource_id: 'entity:ol_post'
+    property_path: name
+    type: text
+    dependencies:
+      module:
+        - ol_post
+  textdoc_body:
+    label: 'Book page body'
+    datasource_id: 'entity:ol_text_doc'
+    property_path: body
+    type: text
+    boost: 0.8
+    dependencies:
+      module:
+        - ol_text_doc
+  textdoc_group_id:
+    label: 'Group ID'
+    datasource_id: 'entity:ol_text_doc'
+    property_path: group_id
+    type: integer
+    dependencies:
+      module:
+        - ol_text_doc
+  textdoc_name:
+    label: Name
+    datasource_id: 'entity:ol_text_doc'
+    property_path: name
+    type: text
+    dependencies:
+      module:
+        - ol_text_doc
+datasource_settings:
+  'entity:ol_comment': {  }
+  'entity:ol_file': {  }
+  'entity:ol_folder': {  }
+  'entity:ol_message': {  }
+  'entity:ol_post': {  }
+  'entity:ol_text_doc': {  }
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  custom_value: {  }
+  entity_type: {  }
+  ignore_character:
+    weights:
+      preprocess_index: -10
+      preprocess_query: -10
+    all_fields: true
+    fields:
+      - comment_body
+      - description
+      - file_name
+      - folder_name
+      - message_body
+      - message_name
+      - post_body
+      - post_name
+      - textdoc_body
+      - textdoc_name
+    ignorable: "['¿¡!?,.:;]"
+    ignorable_classes:
+      - Pc
+      - Pd
+      - Pe
+      - Pf
+      - Pi
+      - Po
+      - Ps
+  ignorecase:
+    weights:
+      preprocess_index: -20
+      preprocess_query: -20
+    all_fields: true
+    fields:
+      - comment_body
+      - description
+      - file_name
+      - folder_name
+      - message_body
+      - message_name
+      - post_body
+      - post_name
+      - textdoc_body
+      - textdoc_name
+  language_with_fallback: {  }
+  rendered_item: {  }
+  transliteration:
+    weights:
+      preprocess_index: -20
+      preprocess_query: -20
+    all_fields: true
+    fields:
+      - comment_body
+      - description
+      - file_name
+      - folder_name
+      - message_body
+      - message_name
+      - post_body
+      - post_name
+      - textdoc_body
+      - textdoc_name
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  cron_limit: 50
+  delete_on_fail: true
+  index_directly: true
+  track_changes_in_references: true
+server: mysql

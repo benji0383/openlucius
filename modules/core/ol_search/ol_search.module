@@ -1,0 +1,23 @@
+<?php
+
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_theme().
+ */
+function ol_search_theme() {
+  return [
+    'search_page' => [
+      'variables' => [
+        'vars' => NULL,
+      ],
+      'template' => 'search-page',
+    ],
+    'ol_search_result' => [
+      'variables' => [
+        'vars' => NULL,
+      ],
+      'template' => 'ol-search-result',
+    ],
+  ];
+}

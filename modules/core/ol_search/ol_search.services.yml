@@ -1,0 +1,4 @@
+services:
+  ol_search.search:
+    class: Drupal\ol_search\Services\OlSearch
+    arguments: ['@olmain.groups','@olmembers.members','@renderer','@olmain.files','@olmain.comments']

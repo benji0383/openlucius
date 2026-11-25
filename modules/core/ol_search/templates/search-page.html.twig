@@ -1,0 +1,32 @@
+<div class="col-md-9 col-xl-8 pl-md-5 bd-content mb-5 offset-lg-1">
+
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col text-center">
+        {{ vars.search_form }}
+      </div>
+    </div>
+  </div>
+
+  {% if vars.total_result > 0 %}
+  <div class="container my-3">
+    <div class="row title search-results-count">
+      <div class="col-sm-12">
+        <h6 class="text-muted"> {{ vars.total_result }} {{ 'items found'|t }}:</h6>
+      </div>
+    </div>
+  </div>
+
+  {% elseif vars.total_result != -1 %}
+    <div class="my-3 p-3 bg-white rounded shadow-sm text-muted">
+      <i class="lni lni-invention"></i><i> {{ 'No results, please try again with different keywords.<br/><br/> Hint: do not use partial words.'|t }}</i><br />
+    </div>
+  {% endif %}
+
+  <div class="row">
+    <div class="col-sm-12">
+      {{ vars.rendered_results|raw }}
+    </div>
+  </div>
+
+</div>

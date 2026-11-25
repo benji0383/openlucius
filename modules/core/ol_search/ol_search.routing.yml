@@ -1,0 +1,18 @@
+ol_search.search_term:
+  path: '/search/{term}'
+  defaults:
+    _controller: '\Drupal\ol_search\Controller\SearchController::getSearchPage'
+    _title: 'Search'
+  requirements:
+    _permission: 'access ol content'
+  options:
+    no_cache: 'TRUE'
+ol_search.landing:
+  path: '/search'
+  defaults:
+    _controller: '\Drupal\ol_search\Controller\SearchController::getSearchPage'
+    _title: 'Search'
+  requirements:
+    _permission: 'access ol content'
+  options:
+    no_cache: 'TRUE'
