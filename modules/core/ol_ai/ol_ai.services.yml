@@ -1,0 +1,4 @@
+services:
+  ol_ai.content:
+    class: Drupal\ol_ai\Services\OlAiContent
+    arguments: ['@database', '@current_user', '@date.formatter']

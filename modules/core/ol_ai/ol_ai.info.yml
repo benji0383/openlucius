@@ -1,0 +1,14 @@
+name: 'OL AI'
+type: module
+description: 'AI chat assistant for end-users, with read-only tools scoped to the groups the current user is a member of.'
+package: 'OpenLucius (Experimental)'
+lifecycle: experimental
+core_version_requirement: ^11
+dependencies:
+  - ol_main:ol_main
+  - ol_members:ol_members
+  - key:key
+  - ai:ai
+  - ai:ai_assistant_api
+  - ai:ai_chatbot
+  - ai_agents:ai_agents

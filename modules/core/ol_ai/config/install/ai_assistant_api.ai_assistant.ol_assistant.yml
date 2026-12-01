@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - ol_ai
+id: ol_assistant
+label: 'OpenLucius Assistant'
+description: 'End-user chat assistant for OpenLucius content in the user''s own groups.'
+allow_history: private_tempstore
+chat_memory_settings:
+  expiry: 604800
+  max_messages: 20
+pre_action_prompt: ''
+system_prompt: ''
+instructions: ''
+actions_enabled: {  }
+error_message: 'Sorry, something went wrong. Please try again later.'
+specific_error_messages: {  }
+llm_provider: __default__
+llm_model: ''
+llm_configuration: {  }
+roles:
+  authenticated: authenticated
+use_function_calling: true
+ai_agent: ol_assistant_agent

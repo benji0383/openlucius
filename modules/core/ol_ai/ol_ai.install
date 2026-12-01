@@ -1,0 +1,17 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for OL AI.
+ */
+
+use Drupal\user\RoleInterface;
+
+/**
+ * Implements hook_install().
+ */
+function ol_ai_install(): void {
+  // The chat endpoint is only reachable for logged-in users; the assistant
+  // itself is also restricted to the authenticated role.
+  user_role_grant_permissions(RoleInterface::AUTHENTICATED_ID, ['access deepchat api']);
+}
